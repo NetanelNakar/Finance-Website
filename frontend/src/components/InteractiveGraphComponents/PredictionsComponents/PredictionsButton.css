@@ -1,0 +1,29 @@
+.predictions-button {
+  /* Base styles */
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 8px 16px;
+  color: #f0f6fc;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+  margin-right: 12px;
+}
+
+.predictions-button:hover {
+  background: #30363d;
+}
+
+/* Active state */
+.predictions-button--active {
+  background: #238636;
+}
+
+.predictions-button--active:hover {
+  background: #2ea043;
+}

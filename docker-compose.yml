@@ -1,0 +1,166 @@
+version: '3.8'
+
+services:
+  webapp:
+    container_name: myapp-webapp
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    ports:
+      - "3000:8000"
+    depends_on:
+      - model-server
+      - mongo
+      - reommendation-server
+    environment:
+      - NODE_ENV=production
+      - PORT=8000
+      - CONNECTION_STRING=mongodb://mongo:27017/crypto_predictions
+      - PYTHON_API_URL=http://model-server:8001
+      - RECO_API_URL=http://reommendation-server:8002
+      - SECRET=SECRET
+    restart: unless-stopped
+
+  redis:
+    image: "redis:alpine"
+    container_name: myapp-redis
+    ports: 
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  model-server:
+    build: ./ModelServer
+    container_name: myapp-model-server
+    depends_on:
+      mongo: 
+        condition: service_healthy
+      redis: 
+        condition: service_healthy
+    environment:
+      - CONNECTION_STRING=mongodb://mongo:27017/
+      - DATABASE_NAME=crypto_predictions
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - REDIS_URL=redis://redis:6379/2
+    volumes:
+      # Mount training file directories to persist them on the host
+      - ./ModelServer/xgBoost:/app/xgBoost
+      - ./ModelServer/lstm:/app/lstm
+      - ./scripts:/app/scripts
+      - ./mongo-init/dumps:/dumps
+    restart: unless-stopped
+
+  model-worker:
+    build: ./ModelServer
+    container_name: myapp-model-worker
+    command: ["celery", "-A", "app.celery", "worker",
+          "--pool=prefork", "--concurrency", "${WORKER_CONCURRENCY:-6}",
+          "--queues", "model_queue", "-Ofair",
+          "--max-tasks-per-child", "200", "--loglevel", "INFO"]
+    depends_on:
+      mongo: 
+        condition: service_healthy
+      redis: 
+        condition: service_healthy
+    environment:
+      - CONNECTION_STRING=mongodb://mongo:27017/
+      - DATABASE_NAME=crypto_predictions
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - REDIS_URL=redis://redis:6379/2
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+    volumes: # The worker ALSO needs access to the generated files
+      - ./ModelServer/xgBoost:/app/xgBoost
+      - ./ModelServer/lstm:/app/lstm
+    restart: unless-stopped
+
+  beat-python:
+    build: ./ModelServer
+    container_name: myapp-python-beat
+    command: ["celery", "-A", "app.celery", "beat", "--loglevel=info", "--schedule=/app/persistent_data/celerybeat-schedule"]
+    depends_on:
+      mongo: 
+        condition: service_healthy
+      redis: 
+        condition: service_healthy
+    environment:
+      - CONNECTION_STRING=mongodb://mongo:27017/
+      - DATABASE_NAME=crypto_predictions
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - REDIS_URL=redis://redis:6379/2
+    volumes:
+      - celery-beat-data:/app/persistent_data
+    restart: unless-stopped
+
+  reommendation-server:
+    build: ./RecommendationServer
+    container_name: myapp-recommendation-server
+    ports:
+      - "8002:8002" # Expose the port for direct testing
+    depends_on: 
+      - mongo
+      - redis
+    environment:
+      - CONNECTION_STRING=mongodb://mongo:27017/
+      - DATABASE_NAME=crypto_predictions
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    restart: unless-stopped
+
+  recommendation-worker:
+    build: ./RecommendationServer
+    container_name: myapp-recommendation-worker
+    command: ["celery", "-A", "app.celery", "worker",
+              "--pool=prefork",
+              "--concurrency", "${RECO_WORKER_CONCURRENCY:-4}",
+              "--queues", "recommendation_queue",
+              "-Ofair",
+              "--time-limit", "600", "--soft-time-limit", "540",
+              "--max-tasks-per-child", "200",
+              "--loglevel", "INFO"]
+    depends_on: 
+      - mongo
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - CONNECTION_STRING=mongodb://mongo:27017/
+      - DATABASE_NAME=crypto_predictions
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+    restart: unless-stopped
+
+  mongo:
+    build:
+      context: ./mongo-init
+      dockerfile: Dockerfile
+    image: mongo:latest
+    container_name: myapp-mongo-db
+    ports:
+      - "27017:27017"
+    environment:
+      - CONNECTION_STRING=mongodb://mongo:27017/
+      - DATABASE_NAME=crypto_predictions
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo-init/dumps:/dumps
+    healthcheck:
+      test: |
+        mongosh --quiet --eval 'db.getMongo()._js_version'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    
+volumes:
+  mongo-data:
+  celery-beat-data:

@@ -1,0 +1,18 @@
+# Use official Python image from Docker Hub
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements.txt if exists
+#COPY r.txt ./
+
+# Install dependencies if requirements.txt is present
+#RUN if [ -f r.txt ]; then pip install --no-cache-dir -r r.txt; fi
+RUN pip install pandas numpy pymongo
+
+# Copy application code
+COPY . .
+
+# Default command (can be changed as needed)
+CMD ["python", "scripts/clean_mongoDB.py"]

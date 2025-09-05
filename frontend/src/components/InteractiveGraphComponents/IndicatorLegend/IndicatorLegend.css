@@ -1,0 +1,93 @@
+/* Styles for the IndicatorLegend component */
+
+.indicator-legend {
+  padding: 12px;
+  background-color: #161b22;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  margin-bottom: 12px;
+}
+
+.indicator-legend__empty-message {
+  color: #8b949e;
+  font-size: 14px;
+  text-align: center;
+}
+
+.indicator-legend__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #f0f6fc;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 4px;
+}
+
+.indicator-legend__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.indicator-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background-color: #21262d;
+  border-radius: 4px;
+  border: 1px solid #30363d;
+  font-size: 12px;
+}
+
+.indicator-legend__item-color-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid #30363d;
+  /* The background-color is set dynamically in the component's style prop */
+}
+
+.indicator-legend__item-label {
+  color: #f0f6fc;
+}
+
+.indicator-legend__item-color-picker {
+  /* Hides the default color picker styling to show only the color */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Custom styling for the color picker's color preview area */
+.indicator-legend__item-color-picker::-webkit-color-swatch {
+  border-radius: 2px;
+  border: 1px solid #4a5568;
+}
+.indicator-legend__item-color-picker::-moz-color-swatch {
+  border-radius: 2px;
+  border: 1px solid #4a5568;
+}
+
+.indicator-legend__item-remove-btn {
+  color: #f87171;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin-left: 2px;
+  padding: 0; /* Ensures consistent alignment */
+  line-height: 1;
+}
+
+.indicator-legend__item-remove-btn:hover {
+  color: #ef4444; /* Darker red on hover */
+}

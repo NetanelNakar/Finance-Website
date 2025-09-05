@@ -1,0 +1,150 @@
+/* Styles for IndicatorMenu component */
+
+.indicator-menu {
+  /* Corresponds to the main wrapper div, though it had no inline styles initially */
+}
+
+.indicator-menu__title {
+  color: #f0f6fc;
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.indicator-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Spacing between each indicator control block */
+}
+
+.indicator-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.indicator-menu__item--complex {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.indicator-menu__toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c9d1d9;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.indicator-menu__item-title {
+  font-weight: 500;
+}
+
+/* List of currently active indicators */
+.indicator-menu__active-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 12px;
+  font-size: 12px;
+}
+
+.indicator-menu__active-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Form for adding a new indicator */
+.indicator-menu__add-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* General button styling */
+.indicator-menu__add-btn,
+.indicator-menu__remove-btn {
+  background: none;
+  border: 1px solid #4a5568;
+  color: #c9d1d9;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 4px 8px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.indicator-menu__add-btn:hover {
+  background-color: #3b4252;
+  border-color: #58a6ff;
+}
+
+/* Specific styling for the remove button */
+.indicator-menu__remove-btn {
+  color: #f87171;
+  border: none;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 0 4px;
+}
+.indicator-menu__remove-btn:hover {
+  color: #ef4444;
+  background-color: transparent;
+}
+
+/* General input styling */
+.indicator-menu__number-input {
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  color: #c9d1d9;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.indicator-menu__number-input:focus {
+  outline: none;
+  border-color: #58a6ff;
+}
+
+.indicator-menu__number-input--width-40 { width: 40px; }
+.indicator-menu__number-input--width-60 { width: 60px; }
+
+
+/* Color Swatch and Picker */
+.indicator-menu__color-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid #30363d;
+}
+
+.indicator-menu__color-picker {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  width: 20px;
+  height: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.indicator-menu__color-picker--small {
+  width: 16px;
+  height: 16px;
+}
+
+.indicator-menu__color-picker::-webkit-color-swatch {
+  border-radius: 2px;
+  border: 1px solid #4a5568;
+}
+
+.indicator-menu__color-picker::-moz-color-swatch {
+  border-radius: 2px;
+  border: 1px solid #4a5568;
+}

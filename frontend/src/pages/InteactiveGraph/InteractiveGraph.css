@@ -1,0 +1,165 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.chart-app {
+  width: 100vw;
+  height: 100vh;
+  background-color: #0d1117;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f0f6fc;
+  line-height: 1.6;
+}
+
+/* Container and layout styles */
+.container {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.main-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chart-container {
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  background-color: #161b22;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid #21262d;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Top Menu Styles */
+.top-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px; /* Added horizontal padding for spacing */
+  position: relative;
+}
+
+.update-data-btn {
+  padding: 8px 16px;
+  background: #4fc3f7;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.update-data-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.right-menu-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.settings-menu-wrapper {
+  position: relative;
+}
+
+/* Status Messages */
+.status-message {
+  text-align: center;
+  margin: 8px 0;
+}
+.status-message--info {
+  color: #4fc3f7;
+}
+.status-message--error {
+  color: #f87171;
+}
+.status-message--warning {
+  color: #f59e0b;
+}
+
+/* Settings Panels (Indicators & Dates) */
+.settings-panel {
+  margin: 0 auto 24px auto;
+  background: #23272f;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  max-width: 600px;
+}
+
+.date-range-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+/* Active Indicator Pills */
+.active-indicators-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.indicator-pill {
+  background: #23272f;
+  color: #4fc3f7;
+  border-radius: 16px;
+  padding: 4px 12px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+}
+
+.indicator-pill-remove-btn {
+  margin-left: 8px;
+  background: none;
+  border: none;
+  color: #f87171;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Animations and Responsive */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px; /* Adjust padding for container on smaller screens */
+  }
+}
+
+.date-picker-input {
+  background-color: #2c323d;
+  color: #e0e0e0;
+  border: 1px solid #4a5568;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-left: 8px;
+  width: 160px;
+}
